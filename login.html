@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function validate()
+        {
+            var uname=document.getElementById("username").value;
+            var pwd=document.getElementById("pwd").value;
+            if((uname=="admin") && (pwd=="admin@123"))
+            {
+               localStorage.setItem("LoggedIn",true);
+               window.location.href="Product.html";
+            }
+            else{
+                alert("Invalid username and pwd")
+              
+              localStorage.getItem("LoggedIn",false);
+              window.location.href="login.html";
+        
+            }
+        }
+    </script>
+</head>
+<body>
+    <div>
+        <label>UserName</label>
+        <input type="text" id="username" value=""/><br>
+          <label>Password</label>
+        <input type="password" id="pwd" value=""/><br>
+        <button onclick="validate()">login</button>
+    </div>
+</body>
+</html>
